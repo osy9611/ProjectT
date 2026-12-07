@@ -19,8 +19,8 @@ services:
       args: 
         REGISTRY_SERVER: ${REGISTRY_SERVER}
         USER: jay
-        USER_PASS: jay9611
-        ROOT_PASS: jay9611
+        USER_PASS: "${UBUNTU_USER_PASSWORD:?set in .env}"
+        ROOT_PASS: "${UBUNTU_ROOT_PASSWORD:?set in .env}"
         UBUNTU_VERSION: "20.10"
 
   #server
@@ -64,9 +64,9 @@ services:
     ports: 
       - 3306:3306
     environment:
-      - MYSQL_ROOT_PASSWORD=osy9611
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?set in .env}
       - MYSQL_USER=osy9611
-      - MYSQL_PASSWORD:1234
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?set in .env}
       - SERVER_ENV=${BUILD_STAGE}
       - MYSQL_BACKUP_CRONTAB=30  0  *  *  * root /root/backup_db.sh
     build:
